@@ -13,13 +13,34 @@ jobs:
       - name: Checkout fork
         uses: actions/checkout@v4
 
+      - name: Weryfikacja nazw paczek (pre-flight check, 2s)
+        run: |
+          PKGS=(
+            bash coreutils findutils grep sed diffutils gawk less util-linux
+            dpkg apt termux-tools termux-exec termux-keyring termux-licenses debianutils
+            libcurl ca-certificates tar gzip libbz2 liblzma unzip
+          )
+          MISSING=0
+          for p in "${PKGS[@]}"; do
+            if [ ! -d "packages/$p" ]; then
+              echo "BRAK KATALOGU: packages/$p"
+              MISSING=1
+            else
+              echo "OK: packages/$p"
+            fi
+          done
+          if [ "$MISSING" -ne 0 ]; then
+            echo "ERROR: Wykryto brakujące przepisy w packages/ — przerwano przed kompilacją."
+            exit 1
+          fi
+
       - name: Kompilacja minimalnego zestawu paczek pod pl.stemux.app
         run: |
           mkdir -p output
           ./scripts/run-docker.sh ./build-package.sh -I -a aarch64 \
             bash coreutils findutils grep sed diffutils gawk less util-linux \
             dpkg apt termux-tools termux-exec termux-keyring termux-licenses debianutils \
-            libcurl ca-certificates tar gzip bzip2 xz-utils unzip
+            libcurl ca-certificates tar gzip libbz2 liblzma unzip
 
       - name: Pakowanie skompilowanych paczek .deb
         run: |
