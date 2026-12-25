@@ -19,7 +19,7 @@ jobs:
           ./scripts/run-docker.sh ./build-package.sh -I -a aarch64 \
             bash coreutils findutils grep sed diffutils gawk less util-linux \
             dpkg apt termux-tools termux-exec termux-keyring termux-licenses debianutils \
-            curl ca-certificates tar gzip bzip2 xz-utils unzip
+            libcurl ca-certificates tar gzip bzip2 xz-utils unzip
 
       - name: Pakowanie skompilowanych paczek .deb
         run: |
