@@ -1,0 +1,33 @@
+name: Build STEMUX bootstrap (aarch64, pl.stemux.app)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout fork
+        uses: actions/checkout@v4
+
+      - name: Kompilacja minimalnego zestawu paczek pod pl.stemux.app
+        run: |
+          mkdir -p output
+          ./scripts/run-docker.sh ./build-package.sh -I -a aarch64 \
+            bash coreutils findutils grep sed diffutils gawk less util-linux \
+            dpkg apt termux-tools termux-exec termux-keyring termux-licenses debianutils \
+            curl ca-certificates tar gzip bzip2 xz-utils unzip
+
+      - name: Pakowanie skompilowanych paczek .deb
+        run: |
+          ls -lh output/
+          zip -r9 stemux-bootstrap-debs-aarch64.zip output/
+
+      - name: Udostępnienie artefaktu
+        uses: actions/upload-artifact@v4
+        with:
+          name: stemux-bootstrap-debs-aarch64
+          path: stemux-bootstrap-debs-aarch64.zip
