@@ -1,0 +1,36 @@
+name: Build STEMUX extras (aarch64, pl.stemux.app)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout fork
+        uses: actions/checkout@v4
+
+      - name: Kompilacja dodatkowych paczek pod pl.stemux.app
+        run: |
+          mkdir -p output
+          ./scripts/run-docker.sh ./build-package.sh -I -a aarch64 \
+            git openssh rsync wget jq \
+            tmux nano micro htop screen \
+            ripgrep fzf fd tree bat eza \
+            file which man mandoc dos2unix patch lsof procps psmisc \
+            zip p7zip zstd \
+            sqlite ncurses-utils bc make pkg-config python-pip
+
+      - name: Pakowanie skompilowanych paczek .deb
+        run: |
+          ls -lh output/
+          zip -r9 stemux-extras-debs-aarch64.zip output/
+
+      - name: Udostępnienie artefaktu
+        uses: actions/upload-artifact@v4
+        with:
+          name: stemux-extras-debs-aarch64
+          path: stemux-extras-debs-aarch64.zip
