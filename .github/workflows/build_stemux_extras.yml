@@ -29,7 +29,7 @@ jobs:
           ./scripts/run-docker.sh ./build-package.sh -I -a aarch64 \
             git openssh rsync wget jq \
             tmux nano htop screen \
-            tree which man mandoc dos2unix patch lsof procps psmisc \
+            tree which mandoc dos2unix patch lsof procps psmisc \
             zip p7zip zstd \
             sqlite ncurses-utils bc make pkg-config
 
