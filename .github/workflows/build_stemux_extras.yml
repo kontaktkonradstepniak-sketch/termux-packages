@@ -30,7 +30,7 @@ jobs:
             git openssh rsync wget jq \
             tmux nano htop screen \
             tree which mandoc dos2unix patch lsof procps psmisc \
-            zip p7zip zstd \
+            zip 7zip zstd \
             sqlite ncurses-utils bc make pkg-config
 
       - name: Kompilacja partii 2 (Rust, Go i Python)
