@@ -2,6 +2,15 @@ name: Build STEMUX extras (aarch64, pl.stemux.app)
 
 on:
   workflow_dispatch:
+    inputs:
+      part:
+        description: "Którą partię paczek zbudować"
+        required: true
+        default: "part1"
+        type: choice
+        options:
+          - part1
+          - part2
 
 permissions:
   contents: read
@@ -13,24 +22,31 @@ jobs:
       - name: Checkout fork
         uses: actions/checkout@v4
 
-      - name: Kompilacja dodatkowych paczek pod pl.stemux.app
+      - name: Kompilacja partii 1 (lekkie narzędzia dev i CLI)
+        if: ${{ inputs.part == 'part1' }}
         run: |
           mkdir -p output
           ./scripts/run-docker.sh ./build-package.sh -I -a aarch64 \
             git openssh rsync wget jq \
-            tmux nano micro htop screen \
-            ripgrep fzf fd tree bat eza \
-            which man mandoc dos2unix patch lsof procps psmisc \
+            tmux nano htop screen \
+            tree which man mandoc dos2unix patch lsof procps psmisc \
             zip p7zip zstd \
-            sqlite ncurses-utils bc make pkg-config python-pip
+            sqlite ncurses-utils bc make pkg-config
+
+      - name: Kompilacja partii 2 (Rust, Go i Python)
+        if: ${{ inputs.part == 'part2' }}
+        run: |
+          mkdir -p output
+          ./scripts/run-docker.sh ./build-package.sh -I -a aarch64 \
+            ripgrep fzf fd bat eza micro python-pip
 
       - name: Pakowanie skompilowanych paczek .deb
         run: |
           ls -lh output/
-          zip -r9 stemux-extras-debs-aarch64.zip output/
+          zip -r9 "stemux-extras-${{ inputs.part }}-debs-aarch64.zip" output/
 
       - name: Udostępnienie artefaktu
         uses: actions/upload-artifact@v4
         with:
-          name: stemux-extras-debs-aarch64
-          path: stemux-extras-debs-aarch64.zip
+          name: stemux-extras-${{ inputs.part }}-debs-aarch64
+          path: stemux-extras-${{ inputs.part }}-debs-aarch64.zip
