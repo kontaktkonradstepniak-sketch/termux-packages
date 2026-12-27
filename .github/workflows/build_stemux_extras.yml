@@ -20,7 +20,7 @@ jobs:
             git openssh rsync wget jq \
             tmux nano micro htop screen \
             ripgrep fzf fd tree bat eza \
-            file which man mandoc dos2unix patch lsof procps psmisc \
+            which man mandoc dos2unix patch lsof procps psmisc \
             zip p7zip zstd \
             sqlite ncurses-utils bc make pkg-config python-pip
 
