@@ -31,7 +31,7 @@ jobs:
             tmux nano htop screen \
             tree which mandoc dos2unix patch lsof procps psmisc \
             zip 7zip zstd \
-            sqlite ncurses-utils bc make pkg-config
+            libsqlite ncurses bc make pkg-config
 
       - name: Kompilacja partii 2 (Rust, Go i Python)
         if: ${{ inputs.part == 'part2' }}
