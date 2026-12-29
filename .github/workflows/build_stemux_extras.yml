@@ -57,7 +57,7 @@ jobs:
           ./scripts/run-docker.sh ./build-package.sh -I -a aarch64 \
             nodejs proot proot-distro
 
-      - name: Kompilacja partii 5 (Toolchain C/C++: clang/LLVM i cmake)
+      - name: Kompilacja partii 5 (Toolchain C/C++ - clang/LLVM i cmake)
         if: ${{ inputs.part == 'part5' }}
         run: |
           mkdir -p output
