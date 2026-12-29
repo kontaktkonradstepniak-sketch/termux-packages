@@ -14,6 +14,9 @@ on:
           - part3
           - part4
           - part5
+          - part6
+          - part7
+          - part8
 
 permissions:
   contents: read
@@ -63,6 +66,27 @@ jobs:
           mkdir -p output
           ./scripts/run-docker.sh ./build-package.sh -I -a aarch64 \
             libllvm cmake
+
+      - name: Kompilacja partii 6 (Wideo i Audio)
+        if: ${{ inputs.part == 'part6' }}
+        run: |
+          mkdir -p output
+          ./scripts/run-docker.sh ./build-package.sh -I -a aarch64 \
+            ffmpeg sox opus-tools vorbis-tools mediainfo python-yt-dlp timg
+
+      - name: Kompilacja partii 7 (Obrazy, Wektory i Optymalizacja)
+        if: ${{ inputs.part == 'part7' }}
+        run: |
+          mkdir -p output
+          ./scripts/run-docker.sh ./build-package.sh -I -a aarch64 \
+            imagemagick graphicsmagick libvips libwebp optipng jpegoptim librsvg potrace openjpeg
+
+      - name: Kompilacja partii 8 (OCR, PDF i Metadane)
+        if: ${{ inputs.part == 'part8' }}
+        run: |
+          mkdir -p output
+          ./scripts/run-docker.sh ./build-package.sh -I -a aarch64 \
+            tesseract exiftool poppler ghostscript
 
       - name: Pakowanie skompilowanych paczek .deb
         run: |
