@@ -28,6 +28,11 @@ jobs:
       - name: Checkout fork
         uses: actions/checkout@v4
 
+      - name: Zwolnienie miejsca na dysku runnera
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost
+          df -h
+
       - name: Kompilacja partii 1 (lekkie narzędzia dev i CLI)
         if: ${{ inputs.part == 'part1' }}
         run: |
@@ -79,7 +84,10 @@ jobs:
         run: |
           mkdir -p output
           ./scripts/run-docker.sh ./build-package.sh -I -a aarch64 \
-            imagemagick graphicsmagick libvips libwebp optipng jpegoptim librsvg potrace openjpeg
+            imagemagick graphicsmagick libwebp optipng jpegoptim potrace openjpeg
+          ./scripts/run-docker.sh bash -c "rm -rf ~/.termux-build/*"
+          ./scripts/run-docker.sh ./build-package.sh -I -a aarch64 \
+            libvips librsvg
 
       - name: Kompilacja partii 8 (OCR, PDF i Metadane)
         if: ${{ inputs.part == 'part8' }}
