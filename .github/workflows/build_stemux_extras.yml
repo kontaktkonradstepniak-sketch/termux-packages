@@ -17,6 +17,7 @@ on:
           - part6
           - part7
           - part8
+          - part9
 
 permissions:
   contents: read
@@ -95,6 +96,13 @@ jobs:
           mkdir -p output
           ./scripts/run-docker.sh ./build-package.sh -I -a aarch64 \
             tesseract exiftool poppler ghostscript
+
+      - name: Kompilacja partii 9 (Vulkan ICD dla ffmpeg/libplacebo)
+        if: ${{ inputs.part == 'part9' }}
+        run: |
+          mkdir -p output
+          ./scripts/run-docker.sh ./build-package.sh -I -a aarch64 \
+            mesa-vulkan-icd-swrast mesa-vulkan-icd-freedreno
 
       - name: Pakowanie skompilowanych paczek .deb
         run: |
